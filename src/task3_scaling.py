@@ -65,7 +65,7 @@ class ScalingAnalyzer:
         
     def _scale(self, name, scaler):
         result = self.data.copy()
-        cols = result.select_dtypes(include=np.number).columns.drop(self.target_col, errors='ignore')
+        cols = [c for c in result.select_dtypes(include=np.number) if c != self.target_col]
         if len(cols) and len(result):
             values = scaler.fit_transform(result[cols])
             if name == 'minmax':
